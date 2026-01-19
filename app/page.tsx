@@ -1,65 +1,149 @@
-import Image from "next/image";
+'use client';
+
+import { 
+  Instagram, 
+  // Twitter, 
+  Facebook, 
+  // Linkedin, 
+  Globe, 
+  MapPin,
+  ExternalLink
+} from 'lucide-react';
+import { FaWhatsapp } from 'react-icons/fa';
+import Link from 'next/link';
+import Image from 'next/image';
+
+// Configuration - Update these with your actual links
+const socialLinks = {
+  instagram: 'https://www.instagram.com/center__harem/?hl=en',
+  // twitter: 'https://twitter.com/yourusername',
+  facebook: 'https://www.facebook.com/harem.center.11',
+  // linkedin: 'https://linkedin.com/in/yourusername',
+  whatsup: 'https://wa.me/07504614092',
+};
+
+const websiteUrl = 'https://haremcenter.com';
+const businessLocation = {
+  address: '123 Business Street, City, State 12345',
+  googleMapsUrl: 'https://maps.app.goo.gl/RahShsv7RBxddjZh7?g_st=it',
+};
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <main className="min-h-screen bg-gradient-radial">
+      <div className="container mx-auto px-4 md:py-20">
+        {/* Header with Logo */}
+        <header className="text-center">
+          <div className="flex justify-center">
+            <div className="w-full max-w-4xl">
+              <Image
+                src="/harem.svg" 
+                alt="Logo"
+                width={800}
+                height={200}
+                className="w-full h-auto object-contain"
+                priority
+              />
+            </div>
+          </div>
+          <h1 className="text-4xl md:text-6xl font-bold text-white">
+            HAREM CENTER
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="text-lg md:text-xl text-[#5DC1AB] max-w-2xl mx-auto mb-4">
+            Hair Transplant Center
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+        </header>
+
+        {/* Social Media Section */}
+        <section className="mb-10">
+          <h2 className="text-2xl md:text-3xl font-semibold text-white text-center mb-6">
+            Follow Us
+          </h2>
+          <div className="flex flex-wrap justify-center gap-4 md:gap-6">
+            {Object.entries(socialLinks).map(([platform, url]) => {
+              const icons = {
+                instagram: Instagram,
+                // twitter: Twitter,
+                facebook: Facebook,
+                // linkedin: Linkedin,
+                whatsup: FaWhatsapp,
+              };
+              const Icon = icons[platform as keyof typeof icons];
+              const platformName = platform.charAt(0).toUpperCase() + platform.slice(1);
+              
+              return (
+                <Link
+                  key={platform}
+                  href={url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group relative flex flex-col items-center justify-center w-24 h-24 md:w-28 md:h-28 bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-2"
+                >
+                  <Icon className="w-8 h-8 md:w-10 md:h-10 text-[#080A1A] group-hover:text-[#5DC1AB] transition-colors" />
+                  <span className="text-xs md:text-sm text-[#080A1A] mt-2 font-medium">
+                    {platformName}
+                  </span>
+                  <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-[#5DC1AB]/0 to-[#5DC1AB]/0 group-hover:from-[#5DC1AB]/10 group-hover:to-[#5DC1AB]/10 transition-all duration-300" />
+                </Link>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* Website Section */}
+        <section className="mb-10">
+          <h2 className="text-2xl md:text-3xl font-semibold text-white text-center mb-6">
+            Visit Our Website
+          </h2>
+          <div className="flex justify-center">
+            <Link
+              href={websiteUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex items-center gap-4 px-8 py-6 bg-gradient-to-r from-[#5DC1AB] to-[#4da892] text-[#080A1A] rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 max-w-md w-full justify-center font-semibold"
+            >
+              <Globe className="w-6 h-6 md:w-7 md:h-7" />
+              <span className="text-lg md:text-xl font-semibold">Official Website</span>
+              <ExternalLink className="w-5 h-5 md:w-6 md:h-6 group-hover:translate-x-1 transition-transform" />
+            </Link>
+          </div>
+        </section>
+
+        {/* Location Section */}
+        <section className="mb-10">
+          <h2 className="text-2xl md:text-3xl font-semibold text-white text-center mb-6">
+            Find Us
+          </h2>
+          <div className="flex justify-center">
+            <Link
+              href={businessLocation.googleMapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex flex-col items-center gap-4 px-8 py-6 bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 max-w-md w-full"
+            >
+              <div className="w-16 h-16 bg-gradient-to-br from-[#5DC1AB] to-[#4da892] rounded-full flex items-center justify-center">
+                <MapPin className="w-8 h-8 text-[#080A1A]" />
+              </div>
+              <div className="text-center">
+                <p className="text-[#080A1A] font-medium text-base md:text-lg mb-2">
+                  {businessLocation.address}
+                </p>
+                <div className="flex items-center justify-center gap-2 text-[#5DC1AB] group-hover:text-[#4da892]">
+                  <span className="text-sm md:text-base font-semibold">Open in Google Maps</span>
+                  <ExternalLink className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                </div>
+              </div>
+            </Link>
+          </div>
+        </section>
+
+        {/* Footer */}
+        {/* <footer className="text-center mt-20 pt-8 border-t border-[#5DC1AB]/30">
+          <p className="text-[#5DC1AB] text-sm md:text-base">
+            © {new Date().getFullYear()} All rights reserved.
+          </p>
+        </footer> */}
+      </div>
+    </main>
   );
 }
