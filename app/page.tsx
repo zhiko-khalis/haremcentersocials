@@ -19,7 +19,7 @@ const socialLinks = {
   // twitter: 'https://twitter.com/yourusername',
   facebook: 'https://www.facebook.com/harem.center.11',
   // linkedin: 'https://linkedin.com/in/yourusername',
-  whatsup: 'https://wa.me/07504614092',
+  whatsup: 'https://wa.me/+9647504614092',
 };
 
 const websiteUrl = 'https://haremcenter.com';
@@ -31,7 +31,7 @@ const businessLocation = {
 export default function Home() {
   return (
     <main className="min-h-screen bg-gradient-radial">
-      <div className="container mx-auto px-4 md:py-20">
+      <div className="container mx-auto px-4 pb-10">
         {/* Header with Logo */}
         <header className="text-center">
           <div className="flex justify-center">
@@ -110,7 +110,7 @@ export default function Home() {
         </section>
 
         {/* Location Section */}
-        <section className="mb-10">
+        <section className="">
           <h2 className="text-2xl md:text-3xl font-semibold text-white text-center mb-6">
             Find Us
           </h2>
