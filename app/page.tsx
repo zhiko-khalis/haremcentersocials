@@ -17,7 +17,7 @@ import Image from 'next/image';
 const socialLinks = {
   instagram: 'https://www.instagram.com/center__harem/?hl=en',
   // twitter: 'https://twitter.com/yourusername',
-  facebook: 'https://www.facebook.com/harem.center.11',
+  facebook: 'https://www.facebook.com/HaremCenter',
   // linkedin: 'https://linkedin.com/in/yourusername',
   whatsup: 'https://wa.me/+9647504614092',
 };
@@ -30,17 +30,17 @@ const businessLocation = {
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-gradient-radial">
+    <main className="min-h-screen bg-[#3f3e3e]">
       <div className="container mx-auto px-4 pb-10">
         {/* Header with Logo */}
         <header className="text-center">
-          <div className="flex justify-center">
-            <div className="w-full max-w-4xl">
+          <div className="flex justify-center pt-8">
+            <div className="w-full max-w-[280px]">
               <Image
-                src="/harem.svg" 
-                alt="Logo"
-                width={800}
-                height={200}
+                src="/harem.png"
+                alt="Harem Center"
+                width={647}
+                height={1024}
                 className="w-full h-auto object-contain"
                 priority
               />
